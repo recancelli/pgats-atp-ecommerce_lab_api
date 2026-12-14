@@ -3,7 +3,13 @@
   "version": "1.0.0",
   "description": "API didática em memória para testes de performance com k6 e JMeter",
   "main": "src/server.js",
-  "scripts": {"start":"node src/server.js", "dev":"nodemon src/server.js", "test":"jest --runInBand"},
+  "scripts": {
+    "start":"node src/server.js", 
+    "dev":"nodemon src/server.js", 
+    "test":"jest --runInBand",
+    "test:closed": "k6 run -e K6_WEB_DASHBOARD=true -e K6_WEB_DASHBOARD_EXPORT=reports/modelo-fechado.html -e K6_WEB_DASHBOARD_PERIOD=2s  tests/closed-model.js",
+    "test:open": "k6 run -e K6_WEB_DASHBOARD=true -e K6_WEB_DASHBOARD_EXPORT=reports/modelo-aberto.html -e K6_WEB_DASHBOARD_PERIOD=2s  tests/open-model.js"
+  },
   "dependencies": {"bcryptjs":"^2.4.3", "express":"^4.21.2", "jsonwebtoken":"^9.0.2", "swagger-ui-express":"^5.0.1"},
   "devDependencies": {"jest":"^29.7.0", "nodemon":"^3.1.9", "supertest":"^7.0.0"}
 }
